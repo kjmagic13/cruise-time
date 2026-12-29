@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light dark;
+  /* The water the page sits in */
+  --bg: #005563;
+  --sea-ink: #fff;
+  --sea-muted: #c4e3e6;
+  --sea-far: #00798c;
+  --sea-near: #12a3a6;
+  --sky-high: #ffc62e;
+  --sky-low: #ffe08a;
+  --sky-ink: #0b2b40;
+  --tag-text: #fff;
+  --halo: #ffeaa9;
+  --sun: #fff6d6;
+  --cloud: #fffdf5;
+  --coast: #e39a3b;
+  --isle: #2c9a78;
+  --palm: #0f5a50;
+  --deck: #f7fafb;
+  --window: #5c8296;
+  /* Sheets and controls on top of it */
+  --surface: #fff;
+  --hover: #eef8f8;
+  --ink: #0b2b40;
+  --muted: #49606f;
+  --line: #d9e4e7;
+  --line-strong: #a9bcc5;
+  --accent: #00687a;
+  --accent-deep: #00424e;
+  --on-accent: #fff;
+  --signal: #cf3519;
+  --gold: #ffc62e;
+  --day: #e4ecef;
+  --weekend: #cbd9de;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #03202b;
+    --sea-ink: #e6eff2;
+    --sea-muted: #9dbac4;
+    --sea-far: #0a5566;
+    --sea-near: #07404f;
+    --sky-high: #06142a;
+    --sky-low: #17506a;
+    --sky-ink: #eef6f8;
+    --tag-text: #0b2b40;
+    --halo: #2a6780;
+    --sun: #ffeebb;
+    --cloud: #2b617a;
+    --coast: #0d3347;
+    --isle: #0b3f45;
+    --palm: #051f2a;
+    --deck: #ccd9df;
+    --window: #e39a1c;
+    --surface: #0d2f3d;
+    --hover: #143b4a;
+    --ink: #e6eff2;
+    --muted: #9ab5c0;
+    --line: #1f4858;
+    --line-strong: #46707f;
+    --accent: #5cc9d2;
+    --accent-deep: #a5e8ec;
+    --on-accent: #06222e;
+    --signal: #ff8d6f;
+    --day: #1b4454;
+    --weekend: #2f5c6d;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--sea-ink);
+  overflow-x: clip;
+  font: 400 .9375rem/1.4 'Archivo Variable', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button:disabled { cursor: default; }
+input[type='checkbox'], input[type='radio'] { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+::placeholder { color: var(--muted); opacity: 1; }
+
+.page { max-width: 82rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 2rem; }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; font-stretch: 125%; line-height: 1.05; letter-spacing: -.02em; }
+
+.control { display: inline-flex; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 .75rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; white-space: nowrap; }
+.control:hover, .control.active { border-color: var(--accent); }
+.link { padding: .4rem 0; border: 0; background: none; color: var(--accent); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.primary { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1rem; background: var(--gold); color: #0b2b40; border-radius: 6px; font-weight: 700; text-decoration: none; }
+.on-sea { color: var(--sea-ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Text inputs under 16px make iOS zoom in on focus. */
+@media (max-width: 640px) { .control:is(input, select) { font-size: 1rem; } }
